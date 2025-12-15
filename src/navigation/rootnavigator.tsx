@@ -24,7 +24,7 @@ const RootNavigator = () =>{
                 <Stack.Screen 
                     name="Article"
                     component={ArticleScreen}
-                    options={{title:"Latest News"}}
+                    options={{title:"News Article"}}
                 />
             </Stack.Navigator>
     )

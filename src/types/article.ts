@@ -1,8 +1,13 @@
 export interface Article  {
-    source: string | null;
+    source: {
+        id:string;
+        name:string;
+    }
     author: string | null;
     title: string;
     description: string | null;
-    image: string | null;
+    url: string | null;
+    urlToImage: string | null;
     publishedAt: string;
+    content: string
 };

@@ -1,4 +1,6 @@
+import { Article } from "./article";
+
 export type RootStackParamList = {
   Feed: undefined;
-  Article: { url: string };
+  Article: { article: Article};
 };

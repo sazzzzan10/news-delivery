@@ -11,6 +11,7 @@ export interface NewsState {
 export const fetchTopHeadlines = createAsyncThunk<Article[],string>(
   'news/fetchTopHeadlines',
   async (country = 'us') => {
+    
     const response = await fetch(`${BASE_URL}?country=${country}&apiKey=${process.env.EXPO_PUBLIC_API_KEY}`);
     const data = await response.json();
     return data.articles as Article[];
