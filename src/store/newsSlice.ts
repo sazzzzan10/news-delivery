@@ -8,11 +8,12 @@ export interface NewsState {
   status: "idle" | "loading" | "failed";
 }
 
-export const fetchTopHeadlines = createAsyncThunk<Article[],string>(
+export const fetchTopHeadlines = createAsyncThunk<Article[], { country?: string; page?: number } >(
   'news/fetchTopHeadlines',
-  async (country = 'us') => {
-    
-    const response = await fetch(`${BASE_URL}?country=${country}&apiKey=${process.env.EXPO_PUBLIC_API_KEY}`);
+  async ({country = 'us',page=1}) => {
+    const pageSize = 20;
+
+    const response = await fetch(`${BASE_URL}?country=${country}&pageSize=${pageSize}&page=${page}&apiKey=${process.env.EXPO_PUBLIC_API_KEY}`);
     const data = await response.json();
     return data.articles as Article[];
   }
@@ -35,7 +36,15 @@ export const newsSlice = createSlice({
       })
       .addCase(fetchTopHeadlines.fulfilled, (state, action) => {
         state.status = "idle";
-        state.articles = action.payload;
+        
+        const page = action.meta.arg.page ?? 1;
+        if(page==1){
+            state.articles = action.payload;
+        }
+        else {
+            state.articles=[...state.articles, ...action.payload];
+        }
+        
       })
       .addCase(fetchTopHeadlines.rejected, (state) => {
         state.status = "failed";
