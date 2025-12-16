@@ -6,9 +6,10 @@ export const store = configureStore({
   reducer: {
     news: newsReducer,
   },
-devTools: false,
-  enhancers: (getDefaultEnhancers) =>
-    getDefaultEnhancers().concat(devToolsEnhancer()),
+  devTools:true
+// devTools: false,
+//   enhancers: (getDefaultEnhancers) =>
+//     getDefaultEnhancers().concat(devToolsEnhancer()),
 });
 
 export type RootState = ReturnType<typeof store.getState>;

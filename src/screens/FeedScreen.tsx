@@ -1,7 +1,7 @@
 import { View , Text, TouchableOpacity, FlatList, ActivityIndicator, StyleSheet, RefreshControl} from "react-native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../types/navigation";
-import { useEffect, useState } from "react";
+import { Profiler, useEffect, useState } from "react";
 import { fetchTopHeadlines } from "../store/newsSlice";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { FeedStackNavigationProp } from "../types/nav";
@@ -40,6 +40,10 @@ const FeedScreen: React.FC<FeedStackNavigationProp> = ({ navigation }) => {
 
   return (
         <View>
+                    <Profiler id="newsProfiler" 
+                      onRender={(id,phase,actualDuration)=>{
+                        console.log({id, phase, actualDuration})
+                      }}>
         {status === 'failed' && (
             <View style={styles.errorBanner}>
             <Text style={styles.errorText}>Failed to load articles.</Text>
@@ -57,7 +61,7 @@ const FeedScreen: React.FC<FeedStackNavigationProp> = ({ navigation }) => {
                 onEndReached={loadMore}
                 onEndReachedThreshold={0.5}
                 />
-
+            </Profiler>
         </View>
   );
 };

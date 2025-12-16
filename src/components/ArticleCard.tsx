@@ -2,12 +2,17 @@ import { useNavigation } from "@react-navigation/native";
 import { TouchableOpacity, View, Image, Text, StyleSheet } from "react-native";
 import { Article } from "../types/article";
 import { ArticleStackNavigationProp } from "../types/nav";
+import React from "react";
 
-export const ArticleCard = ({ article }: { article: Article }) => {
+export const ArticleCard = React.memo(({ article }: { article: Article }) => {
 
 const navigation = useNavigation<ArticleStackNavigationProp>();
   return (
-    <TouchableOpacity onPress={() => navigation.navigate('Article', { article })}>
+    <TouchableOpacity onPress={() => navigation.navigate('Article', { article })}
+      accessibilityLabel={`Open article: ${article.title}`}
+  accessibilityHint="Navigates to the article details screen"
+  accessibilityRole="button"
+    >
       <View style={styles.card}>
         <Image source={   article.urlToImage
       ? { uri: article.urlToImage }
@@ -19,7 +24,7 @@ const navigation = useNavigation<ArticleStackNavigationProp>();
       </View>
     </TouchableOpacity>
   );
-};
+});
 
 const styles= StyleSheet.create({
     card:{
